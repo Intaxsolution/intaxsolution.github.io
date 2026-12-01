@@ -162,7 +162,10 @@ async function loadTool(i){
   $("frame").classList.add("hide"); $("loading").classList.remove("hide"); $("loading").textContent="Opening tool…";
   var bucket = mode === "full" ? "tools" : "tools-free";
   var r = await sb.storage.from(bucket).download(CONFIG.tools[i].path);
-  if (r.error || !r.data) { $("loading").textContent = "Could not open the tool. Refresh the page or message us on WhatsApp."; return }
+  if (r.error || !r.data) {
+    var why = r.error ? (r.error.message || JSON.stringify(r.error)) : "no data";
+    $("loading").innerHTML = "Could not open the tool. Refresh the page or message us on WhatsApp.<br><small>Details: bucket <b>"+bucket+"</b>, file <b>"+CONFIG.tools[i].path+"</b>, error: "+why+"</small>";
+    return }
   var text = await r.data.text();
   if (currentUrl) URL.revokeObjectURL(currentUrl);
   currentUrl = URL.createObjectURL(new Blob([text],{type:"text/html"}));
