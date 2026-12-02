@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ASP Intax Solutions — InTax Solution Software for GST return and Bank-to-Tally workflows. Now completely FREE for everyone — simple workflows and demo available.">
+<title>ASP Intax Solutions | InTax Solution Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101d31;--navy2:#172943;--gold:#c7a66a;--gold2:#e2c895;--ink:#1d2939;--muted:#667085;--paper:#f8f7f3;--white:#fff;--line:#e8e5dd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff}a{text-decoration:none;color:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(16,29,49,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.09)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;color:white;font-weight:700;letter-spacing:.3px}.brand-mark{width:39px;height:39px;border:1px solid var(--gold);border-radius:11px;display:grid;place-items:center;color:var(--gold2);font-family:Georgia,serif;font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2.8px;color:#c9d0da;font-weight:500;margin-top:3px}.navlinks{display:flex;gap:30px;color:#d7deea;font-size:13px}.navlinks a:hover{color:var(--gold2)}.nav-cta{background:var(--gold);color:#142238;padding:12px 18px;border-radius:4px;font-size:12px;font-weight:700}
+.hero{background:radial-gradient(circle at 82% 20%,#263b58 0,transparent 31%),linear-gradient(120deg,#101d31,#172943);color:white;padding:92px 0 88px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:460px;height:460px;border:1px solid rgba(199,166,106,.16);border-radius:50%;right:-150px;bottom:-300px;box-shadow:0 0 0 45px rgba(199,166,106,.035),0 0 0 90px rgba(199,166,106,.025)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:65px;align-items:center;position:relative;z-index:1}.eyebrow{color:var(--gold2);text-transform:uppercase;letter-spacing:3px;font-size:10px;font-weight:700}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,5vw,66px);line-height:1.08;margin:20px 0 20px;max-width:650px}.hero h1 em{color:var(--gold2);font-style:normal}.hero p{color:#c8d1de;line-height:1.8;font-size:15px;max-width:550px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:.2px}.btn-gold{background:var(--gold);color:#15243a}.btn-outline{border:1px solid rgba(255,255,255,.35);color:white}.micro{font-size:11px!important;color:#aebaca!important;margin-top:20px}
+.product-window{background:#f8f7f3;border-radius:10px;padding:15px;box-shadow:0 25px 70px #050d1b80;transform:rotate(1deg)}.window-top{display:flex;align-items:center;justify-content:space-between;padding:5px 5px 15px;color:#637084;font-size:10px}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;background:#c9c2b4;border-radius:50%}.screen{background:white;border:1px solid #e9e5dc;border-radius:6px;padding:22px}.screen-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:17px}.screen-head strong{font-family:Georgia,serif;color:var(--navy);font-size:17px}.screen-head span{font-size:9px;color:#8b806b;letter-spacing:1px}.screen-label{font-size:9px;color:#9a8b70;letter-spacing:1.5px;margin:20px 0 9px}.screen-title{font-size:21px;font-weight:700;color:var(--navy)}.screen-sub{font-size:10px;color:#7d8794;margin-top:5px}.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.tile{background:#f7f7f4;border:1px solid #eeece6;border-radius:5px;padding:13px}.tile b{display:block;font-size:11px;color:#25364e;margin:7px 0 3px}.tile small{font-size:9px;color:#8b94a0}.tile-icon{color:#b18c4d;font-size:16px}.screen-foot{margin-top:15px;padding:11px;background:#f4efe5;color:#79613b;font-size:9px;border-radius:4px}
+.trust{border-bottom:1px solid var(--line);background:#fff}.trust-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 0;color:#667085;font-size:11px}.trust-row span{display:flex;gap:8px;align-items:center}.trust-row b{color:var(--navy);font-weight:700}
+section{padding:86px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 42px}.kicker{font-size:10px;text-transform:uppercase;letter-spacing:2.6px;color:#a17d42;font-weight:700}.section-head h2{font:700 clamp(30px,3.5vw,43px)/1.15 'Playfair Display',serif;color:var(--navy);margin:13px 0}.section-head p{font-size:13px;line-height:1.8;color:var(--muted)}
+.products{background:var(--paper)}.cards{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:17px;align-items:stretch}.card{background:white;border:1px solid var(--line);padding:28px;border-radius:7px;position:relative;display:flex;flex-direction:column}.card.featured{background:var(--navy);color:white;border-color:var(--navy);box-shadow:0 16px 35px #14243a1a}.ribbon{position:absolute;right:18px;top:18px;background:#ead9b8;color:#594626;font-size:8px;letter-spacing:1px;padding:6px 9px;font-weight:700;text-transform:uppercase}.card-tag{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:#a17d42;font-weight:700}.card h3{font:700 23px 'Playfair Display',serif;margin:13px 0 8px;color:var(--navy)}.featured h3{color:white}.card p{font-size:12px;line-height:1.7;color:var(--muted);min-height:60px}.featured p{color:#c6d0dd}.price{font-size:38px;font-weight:700;color:var(--navy);margin:13px 0 2px;letter-spacing:-1.5px}.price small{font-size:11px;letter-spacing:0;color:#87909b;font-weight:500}.featured .price{color:var(--gold2)}.featured .price small{color:#c3cbd5}.features{list-style:none;padding:17px 0 22px;margin:12px 0 20px;border-top:1px solid var(--line);flex:1}.featured .features{border-color:#ffffff25}.features li{font-size:11px;color:#566274;margin:11px 0;display:flex;gap:9px;line-height:1.5}.featured .features li{color:#d3dbe5}.features li:before{content:"✓";color:#a9874f;font-weight:700}.card .btn{width:100%;margin-top:auto}.card:not(.featured) .btn{border:1px solid #d7c7a8;color:var(--navy)}.featured .btn{background:var(--gold);color:#15243a}
+.update-note{text-align:center;font-size:12px;color:#667085;margin-top:25px}.update-note strong{color:var(--navy)}
+.features-section{background:white}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.feature{padding:20px 8px}.feature-icon{width:43px;height:43px;border:1px solid #e5d8c0;color:#a17d42;display:grid;place-items:center;border-radius:50%;font-size:17px}.feature h3{font-size:14px;color:var(--navy);margin:16px 0 8px}.feature p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+.about{background:#f6f4ef}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:center}.monogram{background:var(--navy);min-height:300px;display:grid;place-items:center;position:relative;border-radius:5px;overflow:hidden}.monogram:before,.monogram:after{content:"";position:absolute;border:1px solid #c7a66a55;border-radius:50%;width:230px;height:230px}.monogram:after{width:280px;height:280px}.monogram span{font:700 76px 'Playfair Display',serif;color:var(--gold2);z-index:1}.about h2{font:700 38px 'Playfair Display',serif;color:var(--navy);margin:12px 0}.about p{font-size:13px;line-height:1.9;color:#667085}.signature{font:italic 19px 'Playfair Display',serif;color:#9a7742;margin-top:22px}
+.demo{background:var(--navy);color:white;padding:72px 0}.demo-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}.demo h2{font:700 35px 'Playfair Display',serif;margin:10px 0}.demo p{font-size:12px;color:#c3ccda;line-height:1.7;max-width:590px}.demo .eyebrow{font-size:9px}.demo-actions{display:flex;gap:10px;flex-wrap:wrap}
+footer{background:#0b1626;color:#c4ccd7;padding:28px 0}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.footer-brand{font-weight:700;color:white;font-size:13px}.footer-brand small{display:block;font-size:9px;color:#8995a5;font-weight:400;margin-top:5px}.footer-copy{font-size:10px;color:#8995a5}
+
+/* Actual product screenshots */
+.hero-product{background:#fff;border:1px solid rgba(255,255,255,.24);border-radius:13px;padding:12px;box-shadow:0 28px 80px rgba(0,0,0,.34);transform:rotate(.5deg);overflow:hidden}
+.hero-product-bar{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 7px 10px;color:#64748b;font-size:9px;letter-spacing:1.2px}
+.hero-product-bar span{display:flex;gap:5px}.hero-product-bar i{width:7px;height:7px;border-radius:50%;background:#c9c2b4}.hero-product-bar small{font-size:8px;color:#a17d42;font-weight:700}
+.hero-product>img{display:block;width:100%;height:auto;border:1px solid #e5e7eb;border-radius:6px}
+.hero-product-caption{display:flex;align-items:center;gap:8px;padding:11px 5px 1px;color:#64748b;font-size:10px}.live-dot{width:7px;height:7px;background:#20a36a;border-radius:50%;display:inline-block}
+.screenshots{background:#f8f7f3}.shot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.shot-card{background:#fff;border:1px solid #e8e5dd;border-radius:9px;overflow:hidden;box-shadow:0 8px 24px rgba(16,29,49,.055);transition:transform .2s,box-shadow .2s}.shot-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(16,29,49,.11)}.shot-card a{display:block;background:#e9eef4;padding:10px}.shot-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid #e5e7eb;border-radius:4px}.shot-copy{padding:19px 21px 21px}.shot-copy span{font-size:9px;letter-spacing:1.8px;font-weight:700;color:#a17d42}.shot-copy h3{font:700 20px 'Playfair Display',serif;color:var(--navy);margin:8px 0 6px}.shot-copy p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.shot-large{grid-column:span 2}.shot-large a{padding:13px}.shot-large img{aspect-ratio:16/8;object-fit:contain}.shot-note{text-align:center;font-size:10px;color:#8a8f98;margin:23px 0 0}
+
+@media(max-width:850px){.hero-grid,.about-grid{grid-template-columns:1fr;gap:38px}.hero-product{max-width:700px}.cards{grid-template-columns:1fr 1fr}.card.featured{grid-column:span 2}.feature-grid{grid-template-columns:1fr 1fr}.shot-grid{grid-template-columns:1fr}.shot-large{grid-column:auto}.demo-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.wrap{width:min(100% - 32px,1160px)}.nav{height:68px}.navlinks{display:none}.hero{padding:66px 0}.hero-grid{gap:34px}.hero-product{transform:none;padding:8px}.hero-product-caption{font-size:9px}.shot-copy{padding:16px}.hero h1{font-size:43px}.cards{grid-template-columns:1fr}.card.featured{grid-column:auto}.feature-grid{grid-template-columns:1fr}.trust-row{gap:12px}.trust-row span{width:100%}section{padding:65px 0}.about-grid{gap:28px}.monogram{min-height:220px}.demo h2{font-size:29px}.footer-row{align-items:flex-start;flex-direction:column}}
+
+.demo-video{background:#fff;padding:78px 0}
+.video-frame{max-width:940px;margin:0 auto;background:#0b1626;border:8px solid #f2eee5;border-radius:9px;overflow:hidden;box-shadow:0 22px 55px #101d3118}
+.video-frame video{display:block;width:100%;max-height:540px;background:#0b1626}
+.video-caption{text-align:center;color:#8b8f97;font-size:10px;letter-spacing:.4px;margin-top:15px}
+
+.upi-box{margin:34px auto 0;max-width:760px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;padding:20px 24px;font-size:13px;line-height:1.7;color:var(--ink)}
+.upi-box code{background:#f4efe5;padding:2px 8px;border-radius:4px;font-size:13px}
+.upi-box button{border:1px solid #d7c7a8;background:#fff;color:var(--navy);padding:3px 11px;border-radius:4px;cursor:pointer;font:600 11px 'DM Sans',sans-serif;margin-left:6px}
+.upi-links{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 6px}
+.upi-links a{background:var(--navy);color:#fff;padding:9px 15px;border-radius:4px;font-size:12px;font-weight:700}
+.upi-box p{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.nav-login{border:1px solid var(--gold);color:var(--gold2);padding:11px 18px;border-radius:4px;font-size:12px;font-weight:700}.nav-login:hover{background:var(--gold);color:#142238}
+.price .cut{text-decoration:line-through;text-decoration-thickness:2px;opacity:.55}.free-badge{display:inline-block;background:#1f9d55;color:#fff;font:700 13px 'DM Sans',sans-serif;letter-spacing:1.5px;padding:6px 14px;border-radius:4px;margin:2px 0 6px;text-transform:uppercase}</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#home"><span class="brand-mark">I</span><span>INTAX SOLUTION<small>SOFTWARE & COMPLIANCE SOLUTIONS</small></span></a>
+  <nav class="navlinks"><a href="#software">Software</a><a href="#screenshots">Screenshots</a><a href="#features">Features</a><a href="#about">About</a><a href="#product-demo">Watch Demo</a><a href="#demo">Contact</a></nav>
+  <div style="display:flex;gap:10px;align-items:center"><a class="nav-login" href="login.html">LOGIN</a><a class="nav-cta" href="https://wa.me/918800144597?text=Hello%20InTax%20Solution%2C%20I%20want%20a%20software%20demo.">CONTACT US ↗</a></div>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Professional tools for everyday work</div>
+   <h1>Make compliance work <em>simpler.</em></h1>
+   <p>Meet ASP Intax Solutions — practical software designed to make GST return preparation and bank statement imports into Tally easier, faster and more organised.</p>
+   <div class="actions"><a class="btn btn-gold" href="#software">EXPLORE SOFTWARE &nbsp; →</a><a class="btn btn-outline" href="login.html">FREE LOGIN &amp; TRY</a><a class="btn btn-outline" href="https://wa.me/918800144597?text=Hello%2C%20I%20would%20like%20to%20request%20a%20demo.">REQUEST DEMO</a></div>
+   <p class="micro">Now FREE for all · Demo available</p>
+  </div>
+  <div class="hero-product" aria-label="Actual InTax Solution Bank to Tally software screen">
+   <div class="hero-product-bar"><span><i></i><i></i><i></i></span><b>INTAX SOLUTION SOFTWARE</b><small>LIVE PRODUCT VIEW</small></div>
+   <img src="transactions-preview.jpg" alt="Actual InTax Solution Bank to Tally transaction preview with opening balance, closing balance and transaction table">
+   <div class="hero-product-caption"><span class="live-dot"></span> Actual software interface <span>·</span> Bank to Tally V2.0</div>
+  </div>
+ </div>
+</section>
+<div class="trust"><div class="wrap trust-row"><span>✦ <b>Simple workflows</b> for routine tasks</span><span>✦ <b>100% FREE</b> for everyone</span><span>✦ <b>Free login</b> &amp; full access</span><span>✦ <b>Support on WhatsApp</b></span></div></div>
+<section class="screenshots" id="screenshots">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Inside the software</div><h2>Real screens. Real workflows.</h2><p>Explore the actual InTax Solution interface — from selecting a bank statement to reviewing transactions and preparing GST return data.</p></div>
+  <div class="shot-grid">
+   <article class="shot-card shot-large"><a href="transactions-preview.jpg" target="_blank" rel="noopener"><img src="transactions-preview.jpg" alt="Bank to Tally transaction preview screen"></a><div class="shot-copy"><span>01 / BANK TO TALLY</span><h3>Review every transaction</h3><p>View debit, credit and running balance details, search narrations and check the statement totals.</p></div></article>
+   <article class="shot-card"><a href="bank-to-tally-upload.jpg" target="_blank" rel="noopener"><img src="bank-to-tally-upload.jpg" alt="Bank to Tally PDF upload screen"></a><div class="shot-copy"><span>02 / PDF IMPORT</span><h3>Choose bank and upload</h3><p>Select a supported bank and add a text-based bank statement PDF.</p></div></article>
+   <article class="shot-card"><a href="bank-selection.jpg" target="_blank" rel="noopener"><img src="bank-selection.jpg" alt="Bank selection dropdown in InTax Solution"></a><div class="shot-copy"><span>03 / BANK OPTIONS</span><h3>Multiple bank formats</h3><p>Choose from the bank formats available in the software.</p></div></article>
+   <article class="shot-card"><a href="tally-export.jpg" target="_blank" rel="noopener"><img src="tally-export.jpg" alt="Download Tally XML settings dialog"></a><div class="shot-copy"><span>04 / TALLY EXPORT</span><h3>Prepare Tally XML</h3><p>Enter the ledger and company details, select a date range and download the XML.</p></div></article>
+   <article class="shot-card"><a href="gstr1-return.jpg" target="_blank" rel="noopener"><img src="gstr1-return.jpg" alt="GSTR-1 return workflow screen"></a><div class="shot-copy"><span>05 / GST RETURN</span><h3>GSTR-1 workflow</h3><p>Upload your demo format and data, review column mapping, then generate a preview.</p></div></article>
+  </div>
+  <p class="shot-note">Screenshots shown are from the InTax Solution software interface.</p>
+ </div>
+</section>
+<section class="products" id="software">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Choose your workflow</div><h2>Software that works the way you do.</h2><p>Choose the complete InTax toolkit or pick an individual utility for the task you need to simplify.</p></div>
+  <div class="cards">
+   <article class="card featured">
+    <span class="ribbon">Now FREE</span><div class="card-tag">Complete toolkit</div><h3>InTax Solution Software</h3><p>Our flagship software bringing key GST and accounting workflows together in one convenient toolkit.</p>
+    <div class="price"><span class="cut">₹199</span> <small class="cut">/ month</small></div>
+    <div class="price" style="font-size:22px;margin:0 0 2px"><span class="cut">₹1,999</span> <small class="cut">/ year</small></div>
+    <div class="free-badge">Now FREE for everyone</div>
+    <ul class="features"><li>GST return workflow tools</li><li>E-commerce return data support, including Meesho</li><li>Bank statement import to Tally workflow</li><li>Designed to reduce repetitive manual work</li><li>All updates included — free</li></ul>
+    <a class="btn" href="https://wa.me/918800144597?text=Hello%2C%20I%20want%20the%20InTax%20Solution%20for%20FREE.">GET IT FREE &nbsp; →</a>
+   </article>
+   <article class="card">
+    <div class="card-tag">Standalone utility</div><h3>Bank to Tally</h3><p>Make bank statement conversion and Tally import preparation more convenient.</p>
+    <div class="price" style="font-size:24px"><span class="cut" style="font-size:18px;opacity:.5">Paid</span> <span style="color:#1f9d55">FREE</span> <small>for everyone</small></div>
+    <ul class="features"><li>Bank statement import workflow</li><li>Less repetitive data entry</li><li>Useful for regular accounting work</li><li>Demo available on request</li></ul>
+    <a class="btn" href="https://wa.me/918800144597?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Bank%20to%20Tally.">ASK FOR A DEMO</a>
+   </article>
+   <article class="card">
+    <div class="card-tag">Standalone utility</div><h3>E-commerce Return</h3><p>Make marketplace sales data handling and GST return preparation easier.</p>
+    <div class="price" style="font-size:24px"><span class="cut" style="font-size:18px;opacity:.5">Paid</span> <span style="color:#1f9d55">FREE</span> <small>for everyone</small></div>
+    <ul class="features"><li>Marketplace data workflow</li><li>Meesho-related data support</li><li>Helps organise return information</li><li>Demo available on request</li></ul>
+    <a class="btn" href="https://wa.me/918800144597?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20the%20E-commerce%20Return%20tool.">ASK FOR A DEMO</a>
+   </article>
+  </div>
+  <div class="upi-box">
+   <div><strong>🎉 InTax is now FREE for everyone — no payment needed.</strong></div>
+   <p>Just <a href="login.html" style="text-decoration:underline"><strong>log in here</strong></a> and start using all the tools. For help or a demo, message us on WhatsApp 8800144597.</p>
+  </div>
+ </div>
+</section>
+
+<section class="demo-video" id="product-demo">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">See the software in action</div><h2>A walkthrough of InTax Solution Software.</h2><p>Watch the product demonstration to see the activation screen, dashboard and the GST and bank-import workflows in the actual software.</p></div>
+  <div class="video-frame">
+   <video controls preload="metadata" playsinline poster="">
+    <source src="61935.mp4" type="video/mp4">
+    Your browser does not support HTML video. Please open the demo video file included with this website.
+   </video>
+  </div>
+  <p class="video-caption">Product demonstration supplied by ASP Intax Solutions · Abhishek Singh</p>
+ </div>
+</section>
+<section class="features-section" id="features">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Built for practical work</div><h2>Less repetition. More focus.</h2><p>Thoughtful utilities for common accounting and compliance workflows.</p></div>
+  <div class="feature-grid">
+   <div class="feature"><div class="feature-icon">↗</div><h3>Streamlined workflows</h3><p>Bring routine steps into a more organised process and reduce avoidable manual effort.</p></div>
+   <div class="feature"><div class="feature-icon">▦</div><h3>Made for real work</h3><p>Tools focused on practical GST, marketplace data and accounting requirements.</p></div>
+   <div class="feature"><div class="feature-icon">₹</div><h3>Completely free</h3><p>Earlier ₹199/month — now free for all. Every tool is included.</p></div>
+   <div class="feature"><div class="feature-icon">◉</div><h3>Try a demo first</h3><p>Contact us to request a demonstration and understand the workflow.</p></div>
+   <div class="feature"><div class="feature-icon">↻</div><h3>Version updates</h3><p>Updates are included, free of cost.</p></div>
+   <div class="feature"><div class="feature-icon">✆</div><h3>Direct assistance</h3><p>Reach out on WhatsApp for product enquiries, demo requests and purchase details.</p></div>
+  </div>
+ </div>
+</section>
+<section class="about" id="about">
+ <div class="wrap about-grid">
+  <div class="monogram"><span>AS</span></div>
+  <div><div class="kicker">The person behind InTax</div><h2>Built with a practical understanding of the work.</h2>
+   <p>I'm <strong>Abhishek Singh</strong>, the creator behind ASP Intax Solutions and its InTax Solution Software. With a strong interest in taxation, accounting and compliance workflows, I focus on building practical software utilities that help make everyday professional tasks simpler and more efficient.</p>
+   <p>InTax Solution is built around a simple idea: useful tools should save time, feel straightforward to use and solve real workflow problems.</p>
+   <div class="signature">Abhishek Singh</div>
+   <div style="font-size:10px;color:#8a8f98;margin-top:4px;letter-spacing:1px">FOUNDER / CREATOR · ASP INTAX SOLUTIONS</div>
+  </div>
+ </div>
+</section>
+<section class="demo" id="demo">
+ <div class="wrap demo-inner">
+  <div><div class="eyebrow">See it in action</div><h2>Want to see InTax in action?</h2><p>Request a demo, ask about the right software for your workflow, or get the latest details directly on WhatsApp.</p></div>
+  <div class="demo-actions"><a class="btn btn-gold" href="https://wa.me/918800144597?text=Hello%20Abhishek%2C%20I%20would%20like%20a%20demo%20of%20InTax%20Solution.">REQUEST FREE DEMO ↗</a><a class="btn btn-outline" href="tel:+918800144597">CALL 8800144597</a></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap footer-row"><div class="footer-brand">ASP INTAX SOLUTIONS<small>Practical software. Simpler workflows.</small></div><div class="footer-copy">© 2026 InTax Solution. All rights reserved. &nbsp;|&nbsp; Created by Abhishek Singh</div><div class="footer-copy">WhatsApp: 8800144597</div></div></footer>
+
+</body>
+</html>
