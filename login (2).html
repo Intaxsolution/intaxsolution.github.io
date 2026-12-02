@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in | InTax Solution</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101d31;--navy2:#172943;--gold:#c7a66a;--gold2:#e2c895;--ink:#1d2939;--muted:#667085;--line:#e8e5dd}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:linear-gradient(120deg,#101d31,#172943);display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+.center{flex:1;display:grid;place-items:center;padding:22px}
+.box{background:#fff;border-radius:10px;padding:34px;width:min(440px,100%);box-shadow:0 25px 70px #050d1b80}
+.brand{font:700 22px 'Playfair Display',serif;color:var(--navy);margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px;line-height:1.6}
+label{font-size:12px;font-weight:700;color:var(--navy)}
+input{width:100%;padding:13px;border:1px solid #d7d2c6;border-radius:5px;font:inherit;margin:6px 0 14px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:block;width:100%;text-align:center;padding:13px;border-radius:5px;border:0;background:var(--gold);color:#15243a;font:700 13px 'DM Sans',sans-serif;cursor:pointer;margin-top:10px}
+.btn.alt{background:#fff;border:1px solid #d7c7a8;color:var(--navy)}
+.msg{font-size:13px;margin-top:14px;line-height:1.6}.msg.err{color:#b42318}.msg.ok{color:#067647}
+.hide{display:none!important}
+code{background:#f4efe5;padding:2px 7px;border-radius:4px}
+/* app view */
+#app{flex:1;display:flex;flex-direction:column;background:#f8f7f3;min-height:0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--navy);color:#d7deea;padding:10px 16px;font-size:13px}
+.bar .grow{flex:1}.bar button,.bar a{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:4px;padding:7px 12px;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.bar button.on{background:var(--gold);border-color:var(--gold);color:#15243a}
+iframe{flex:1;border:0;width:100%;background:#fff;min-height:0}
+.loading{padding:30px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="center" id="authView">
+  <div class="box">
+    <p class="brand">InTax Solution</p>
+
+    <!-- Sign in -->
+    <div id="signin" class="hide">
+      <p class="sub">InTax is now FREE for everyone. Log in to use all tools with full downloads, no payment needed.</p>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="pass">Password</label>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+      <button class="btn" id="loginBtn">Log in</button>
+      <button class="btn alt" id="signupBtn">Create new account</button>
+      <div id="signinMsg" class="msg" role="status"></div>
+      <p class="sub" style="margin-top:20px">Forgot password? <a id="waReset" href="#" style="text-decoration:underline">Message us on WhatsApp</a>.<br>New here? Tap <strong>Create new account</strong> and start free.</p>
+    </div>
+
+    <!-- Logged in but no active plan -->
+    <div id="nosub" class="hide">
+      <p class="sub">Signed in as <strong id="who"></strong>.<br><span id="nosubText">You are on the free preview.</span></p>
+      <p class="sub"><strong>Upgrade:</strong> Rs 199 per month or Rs 1,999 per year. Pay by UPI, then send your transaction ID on WhatsApp. We activate your plan with the same email.</p>
+      <a class="btn" id="waPaid" href="#" target="_blank" rel="noopener">Send payment details on WhatsApp</a>
+      <p class="sub" style="margin-top:16px">UPI ID: <code id="upiId"></code></p>
+      <button class="btn alt" id="recheck">I have been activated, check again</button>
+      <button class="btn alt" id="back">Back to free preview</button>
+      <button class="btn alt" id="out1">Log out</button>
+    </div>
+
+    <div id="boot" class="loading">Loading…</div>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <div class="bar">
+    <strong>InTax Solution</strong>
+    <span id="tabs"></span>
+    <span class="grow"></span>
+    <span id="planInfo"></span>
+    <button id="upgradeBtn" class="hide" style="background:var(--gold);border-color:var(--gold);color:#15243a">Upgrade</button>
+    <a id="waHelp" href="#" target="_blank" rel="noopener">WhatsApp support</a>
+    <button id="out2">Log out</button>
+  </div>
+  <div id="loading" class="loading">Opening tool…</div>
+  <iframe id="frame" title="InTax tool" class="hide"
+    sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-modals allow-popups"></iframe>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== EDIT THESE (from Supabase: Project Settings > API) ===== */
+var CONFIG = {
+  supabaseUrl: "https://ycxxmuoxkppssqtegmky.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InljeHhtdW94a3Bwc3NxdGVnbWt5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwOTE4OTIsImV4cCI6MjExMTY2Nzg5Mn0.Ww0Tzel7ooHatDFfnPauJW0ipc0EI1KmLpA1KXFQAu8",   // the anon/public key. Never use the service_role key here.
+  whatsapp: "918800144597",
+  upiId: "casingh@ptaxis",
+  googleLogin: false,                         // set true after enabling Google in Supabase
+  tools: [                                    // files you upload to the private "tools" bucket
+    { name: "InTax Suite",   path: "intax-suite.html" },
+    { name: "Bank to Tally", path: "bank-to-tally.html" }
+  ]
+};
+/* =============================================================== */
+var sb = supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
+var $ = function(id){return document.getElementById(id)};
+var currentUrl = null, session = null;
+
+function wa(text){return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text)}
+function show(view){["signin","nosub","boot"].forEach(function(v){$(v).classList.toggle("hide",v!==view)});
+  $("authView").classList.remove("hide"); $("app").classList.add("hide")}
+function msg(t,cls){var m=$("signinMsg");m.textContent=t;m.className="msg "+(cls||"")}
+
+$("waReset").href = wa("Hi, I forgot my InTax Solution password. My email is: ");
+$("waHelp").href = wa("Hi, I need help with InTax Solution.");
+$("upiId").textContent = CONFIG.upiId;
+
+function redirectUrl(){return location.origin + location.pathname}
+
+async function doAuth(isSignup){
+  var email = $("email").value.trim(), pass = $("pass").value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) return msg("Enter a valid email address.","err");
+  if (pass.length < 8) return msg("Password must be at least 8 characters.","err");
+  $("loginBtn").disabled = $("signupBtn").disabled = true; msg("Please wait…");
+  var r = isSignup ? await sb.auth.signUp({email:email, password:pass})
+                   : await sb.auth.signInWithPassword({email:email, password:pass});
+  $("loginBtn").disabled = $("signupBtn").disabled = false;
+  if (r.error) {
+    var m = r.error.message || "";
+    if (/invalid login/i.test(m)) m = "Wrong email or password. If you are new, tap Create new account.";
+    else if (/already registered/i.test(m)) m = "This email already has an account. Tap Log in instead.";
+    return msg(m,"err");
+  }
+  if (isSignup && !(r.data && r.data.session))
+    return msg("Account created, but email confirmation is still ON in Supabase. Turn it off, then tap Log in.","err");
+  msg("Signed in…","ok");   /* the page opens automatically after sign-in */
+}
+$("loginBtn").onclick = function(){ doAuth(false) };
+$("signupBtn").onclick = function(){ doAuth(true) };
+$("pass").addEventListener("keydown", function(e){ if (e.key==="Enter") doAuth(false) });
+async function logout(){ await sb.auth.signOut(); location.href = redirectUrl() }
+$("out1").onclick = logout; $("out2").onclick = logout;
+$("recheck").onclick = function(){ check() };
+
+async function check(){
+  show("boot");
+  var s = await sb.auth.getSession();
+  session = s.data.session;
+  if (!session) return show("signin");
+  var email = session.user.email;
+  $("who").textContent = email;
+  $("waPaid").href = wa("Hi, I have paid for InTax Solution. Email: "+email+". Plan: Monthly / Yearly. Transaction ID: ");
+  /* FREE for everyone: no subscription check, every logged-in user gets full access */
+  openApp({plan:"Free", expires_at:"lifetime"});
+}
+
+var mode = null;
+function openApp(sub){
+  mode = sub ? "full" : "free";
+  $("authView").classList.add("hide"); $("app").classList.remove("hide");
+  $("planInfo").textContent = "FREE for everyone: full access";
+  $("upgradeBtn").classList.add("hide");
+  $("tabs").innerHTML = "";
+  CONFIG.tools.forEach(function(t,i){
+    var b = document.createElement("button"); b.textContent = t.name;
+    b.onclick = function(){ loadTool(i) }; b.id = "tab"+i; $("tabs").appendChild(b);
+  });
+  loadTool(0);
+}
+$("upgradeBtn").onclick = function(){ show("nosub") };
+$("back").onclick = function(){ $("authView").classList.add("hide"); $("app").classList.remove("hide") };
+
+async function loadTool(i){
+  CONFIG.tools.forEach(function(_,k){ $("tab"+k).classList.toggle("on",k===i) });
+  $("frame").classList.add("hide"); $("loading").classList.remove("hide"); $("loading").textContent="Opening tool…";
+  var bucket = "tools", path = CONFIG.tools[i].path, text;
+  try {
+    var ss = await sb.auth.getSession();
+    var tok = ss.data.session ? ss.data.session.access_token : "";
+    var res = await fetch(CONFIG.supabaseUrl + "/storage/v1/object/authenticated/" + bucket + "/" + encodeURIComponent(path),
+      { headers: { apikey: CONFIG.supabaseAnonKey, Authorization: "Bearer " + tok } });
+    if (!res.ok) {
+      var body = (await res.text()).slice(0,300);
+      $("loading").innerHTML = "Could not open the tool. Message us on WhatsApp.<br><small>Details: bucket <b>"+bucket+"</b>, file <b>"+path+"</b>, status <b>"+res.status+"</b>, reply: "+body.replace(/</g,"&lt;")+"</small>";
+      return;
+    }
+    text = await res.text();
+  } catch (e) {
+    $("loading").innerHTML = "Could not open the tool. Check your internet and refresh.<br><small>Details: "+String(e).replace(/</g,"&lt;")+"</small>";
+    return;
+  }
+  if (currentUrl) URL.revokeObjectURL(currentUrl);
+  currentUrl = URL.createObjectURL(new Blob([text],{type:"text/html"}));
+  $("frame").src = currentUrl;
+  $("loading").classList.add("hide"); $("frame").classList.remove("hide");
+}
+
+sb.auth.onAuthStateChange(function(ev){
+  var inApp = !$("app").classList.contains("hide");
+  if (ev==="SIGNED_OUT") check();
+  else if (ev==="SIGNED_IN" && !inApp) check();   /* do not reload the tool when the tab regains focus */
+});
+check();
+</script>
+</body>
+</html>
